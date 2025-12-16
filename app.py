@@ -11,7 +11,12 @@ import streamlit as st
 st.set_page_config(page_title="Riego Diario - Santa Sofía", layout="centered")
 
 # En Render usaremos DB_PATH=/var/data/riego.db
-DB_PATH = os.getenv("DB_PATH", "riego.db")
+from pathlib import Path
+import os
+
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = str(BASE_DIR / "riego.db")
+
 
 # =========================
 # BASE DE DATOS
